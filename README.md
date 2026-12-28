@@ -2,6 +2,20 @@
 
 Aplicação web full stack desenvolvida como projeto pessoal de portfólio. Simula a gestão de horários de uma barbearia com um profissional, sem vínculo com uma empresa real.
 
+## Demonstração do sistema
+
+### Painel administrativo
+
+![Painel administrativo](docs/painel-admin.webp)
+
+### Página de agendamento
+
+![Página de agendamento](docs/agendamento-desktop.webp)
+
+### Versão responsiva
+
+<img src="docs/agendamento-mobile.webp" alt="Agendamento pelo celular" width="320">
+
 ## Funcionalidades
 
 | Cliente | Painel administrativo |
