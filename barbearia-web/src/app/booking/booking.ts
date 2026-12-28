@@ -22,6 +22,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 })
 export class BookingPage {
   private api = inject(ApiService);
+  private slotsRequest = 0;
 
   readonly steps = [1, 2, 3, 4];
 
@@ -67,6 +68,8 @@ export class BookingPage {
     const phoneDigits = this.clientPhone().replace(/\D/g, '');
     return (
       this.clientName().trim().length >= 2 &&
+      this.clientName().trim().length <= 100 &&
+      !!this.selectedService() && !!this.selectedDate() && !!this.selectedTime() &&
       (phoneDigits.length === 10 || phoneDigits.length === 11) &&
       !this.submitting()
     );
@@ -91,6 +94,8 @@ export class BookingPage {
   }
 
   chooseService(service: Service) {
+    this.slotsRequest++;
+    this.loadingSlots.set(false);
     this.selectedService.set(service);
     this.selectedDate.set('');
     this.selectedTime.set('');
@@ -111,15 +116,18 @@ export class BookingPage {
     const service = this.selectedService();
     const date = this.selectedDate();
     if (!service || !date) return;
+    const request = ++this.slotsRequest;
+    this.slots.set([]);
     this.loadingSlots.set(true);
     try {
       const result = await this.api.availability(date, service.id);
-      this.slots.set(result.slots);
+      if (request === this.slotsRequest) this.slots.set(result.slots);
     } catch (e) {
+      if (request !== this.slotsRequest) return;
       this.slots.set([]);
       this.error.set(errorMessage(e));
     } finally {
-      this.loadingSlots.set(false);
+      if (request === this.slotsRequest) this.loadingSlots.set(false);
     }
   }
 
@@ -130,6 +138,9 @@ export class BookingPage {
   }
 
   back() {
+    if (this.submitting()) return;
+    this.slotsRequest++;
+    this.loadingSlots.set(false);
     this.error.set('');
     const current = this.step();
     if (current > 1 && current < 5) this.step.set((current - 1) as Step);
@@ -175,6 +186,8 @@ export class BookingPage {
   }
 
   restart() {
+    this.slotsRequest++;
+    this.loadingSlots.set(false);
     this.step.set(1);
     this.selectedService.set(null);
     this.selectedDate.set('');

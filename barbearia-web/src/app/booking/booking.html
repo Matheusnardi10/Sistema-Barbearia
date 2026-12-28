@@ -6,7 +6,7 @@
   </header>
 
   @if (loading()) {
-    <p class="info">Carregando…</p>
+    <p class="info" role="status">Carregando…</p>
   } @else if (!shop()) {
     <div class="alert" role="alert">{{ error() }}</div>
     <button class="btn" (click)="load()">Tentar novamente</button>
@@ -24,7 +24,7 @@
     }
 
     @if (step() > 1 && step() < 5) {
-      <button class="back" (click)="back()">← Voltar</button>
+      <button class="back" [disabled]="submitting()" (click)="back()">← Voltar</button>
     }
 
     @switch (step()) {
@@ -72,7 +72,7 @@
             {{ selectedService()?.name }} · {{ prettyDate(selectedDate()) }}
           </p>
           @if (loadingSlots()) {
-            <p class="info">Buscando horários…</p>
+            <p class="info" role="status">Buscando horários…</p>
           } @else {
             <div class="slots">
               @for (t of slots(); track t) {
@@ -95,7 +95,7 @@
 
           <label class="field">
             <span>Nome</span>
-            <input type="text" autocomplete="name" placeholder="Seu nome"
+            <input type="text" maxlength="100" autocomplete="name" placeholder="Seu nome"
                    [value]="clientName()" (input)="onName($event)" />
           </label>
 

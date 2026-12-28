@@ -55,6 +55,5 @@ Exemplo de POST:
 | GET/PUT | `/api/admin/settings` | nome, WhatsApp (ex.: 5515999999999), expediente, intervalo, antecedência |
 
 ## Próximos passos
-1. Front Angular: página pública de agendamento
-2. Painel do barbeiro
-3. Login com JWT no lugar da chave simples
+1. Executar testes de integração com PostgreSQL.
+2. Evoluir a autenticação por chave para sessões ou JWT e aplicar medidas de segurança antes de publicar o sistema.

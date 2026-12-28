@@ -1,22 +1,97 @@
 # Sistema de Agendamento para Barbearia
 
-Projeto pessoal de aplicação web para agendamento de serviços de uma barbearia de demonstração, sem associação com uma empresa real.
-
-## Tecnologias
-
-- Angular e TypeScript no front-end.
-- Node.js, Express e API REST no back-end.
-- PostgreSQL para persistência dos dados.
+Aplicação web full stack desenvolvida como projeto pessoal de portfólio. Simula a gestão de horários de uma barbearia com um profissional, sem vínculo com uma empresa real.
 
 ## Funcionalidades
 
-- Cliente: escolha de serviço, data e horário; confirmação do agendamento.
-- Painel administrativo: agenda, serviços, bloqueios e configurações do expediente.
-- Cálculo de disponibilidade de acordo com a duração do serviço, intervalos e reservas existentes.
+| Cliente | Painel administrativo |
+| --- | --- |
+| Consultar serviços e preços | Visualizar agenda |
+| Selecionar data e horário disponível | Confirmar, cancelar ou concluir agendamentos |
+| Confirmar agendamento | Cadastrar, editar e desativar serviços |
+| Abrir WhatsApp se configurado | Registrar bloqueios e configurar expediente |
+
+## Tecnologias e arquitetura
+
+- **Front-end:** Angular, TypeScript, HTML e CSS; interface responsiva.
+- **Back-end:** Node.js, Express, API REST e validação de entradas.
+- **Banco de dados:** PostgreSQL, consultas parametrizadas e restrição contra sobreposição de agendamentos.
+- **Testes:** Node.js Test Runner (regras de horários e validação).
+
+```mermaid
+flowchart LR
+  U[Cliente e barbeiro] --> A[Angular]
+  A -->|HTTP / JSON| B[API REST Express]
+  B --> C[(PostgreSQL)]
+```
+
+## Executar localmente
+
+Pré-requisitos: Node.js 24, npm e PostgreSQL. No pgAdmin, crie um banco vazio chamado `barbearia`.
+
+### 1. API
+
+No PowerShell, a partir da raiz do projeto:
+
+```powershell
+cd barbearia-api-postgres
+Copy-Item .env.example .env
+npm.cmd ci
+```
+
+Edite o `.env`: configure a senha do seu usuário do PostgreSQL em `DB_PASSWORD` e crie uma chave exclusiva em `ADMIN_KEY`. Nunca publique esse arquivo.
+
+```powershell
+npm.cmd run setup
+npm.cmd run dev
+```
+
+Teste a API em http://localhost:3000/api/health e http://localhost:3000/api/services.
+
+### 2. Front-end
+
+Abra outro terminal na raiz do projeto:
+
+```powershell
+cd barbearia-web
+npm.cmd ci
+npm.cmd start
+```
+
+- Agendamento: http://localhost:4200/
+- Painel administrativo: http://localhost:4200/admin (use a chave `ADMIN_KEY` definida localmente).
+
+### 3. Testes
+
+```powershell
+cd barbearia-api-postgres
+npm.cmd test
+```
+
+Os testes unitários cobrem horários livres, dia fechado, duração, conflitos, intervalo, antecedência, formato de data e validação de entradas. Use dados fictícios para testar.
+
+Para compilar o front-end, execute `npm.cmd run build` na pasta `barbearia-web`. Para executar seus testes, use `npm.cmd test -- --watch=false`.
 
 ## Estrutura
 
-- `barbearia-web/`: aplicação Angular.
-- `barbearia-api-postgres/`: API, esquema SQL e testes.
+```text
+barbearia-api-postgres/
+  schema.sql
+  scripts/
+  src/
+    middleware/
+    routes/
+    services/
+    utils/
+  test/
+barbearia-web/
+  src/app/
+    admin/
+    booking/
+```
 
-Consulte os READMEs de cada pasta para configuração e execução. Use somente dados fictícios para demonstrações. O projeto é um protótipo local, não um serviço de produção.
+Consulte [as rotas da API](barbearia-api-postgres/README.md) para detalhes dos endpoints.
+
+## Estado do projeto
+
+Protótipo para demonstração local. A autenticação administrativa utiliza uma chave simples; antes de uso em produção, são necessários autenticação mais robusta, HTTPS, limites de requisição, proteção de dados pessoais e testes de integração com o banco. Não há credenciais, dados de clientes ou imagens de uma barbearia real no repositório.
