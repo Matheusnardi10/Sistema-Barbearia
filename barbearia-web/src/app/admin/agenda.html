@@ -1,4 +1,5 @@
 <section class="agenda">
+  <h1>Agenda</h1>
   <div class="toolbar">
     <div class="nav">
       <button class="icon-btn" (click)="shiftDay(-1)" aria-label="Dia anterior">‹</button>
@@ -19,8 +20,8 @@
   </div>
 
   <div class="stats">
-    <div><span>Agendados</span><strong>{{ activeCount() }}</strong></div>
-    <div><span>Previsto</span><strong>{{ money(expected()) }}</strong></div>
+    <div><span>Agendamentos ativos</span><strong>{{ activeCount() }}</strong></div>
+    <div><span>Receita prevista</span><strong>{{ money(expected()) }}</strong></div>
   </div>
 
   @if (error()) {
@@ -28,8 +29,9 @@
   }
 
   @if (loading()) {
-    <p class="info">Carregando…</p>
+    <p class="info" role="status">Carregando…</p>
   } @else {
+    <h2 class="list-heading">Agendamentos do dia</h2>
     <ul class="list">
       @for (a of items(); track a.id) {
         <li class="appt" [attr.data-status]="a.status">
@@ -63,7 +65,7 @@
           </div>
         </li>
       } @empty {
-        <li class="info">Nenhum agendamento neste dia.</li>
+        <li class="info empty"><strong>Nenhum agendamento neste dia</strong><span>Selecione outra data para consultar a agenda.</span></li>
       }
     </ul>
   }

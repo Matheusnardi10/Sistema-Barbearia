@@ -1,6 +1,6 @@
 <main class="app">
   <header class="top">
-    <div class="logo">✂</div>
+    <div class="logo" aria-hidden="true">✂</div>
     <h1>{{ shop()?.shopName ?? 'Barbearia' }}</h1>
     <p>Agende seu horário em poucos toques</p>
   </header>
@@ -12,11 +12,13 @@
     <button class="btn" (click)="load()">Tentar novamente</button>
   } @else {
     @if (step() < 5) {
-      <div class="progress" aria-hidden="true">
-        @for (s of steps; track s) {
-          <span class="dot" [class.on]="s <= step()"></span>
+      <ol class="progress" aria-label="Etapas do agendamento">
+        @for (label of ['Serviço', 'Data', 'Horário', 'Dados']; track label; let i = $index) {
+          <li [class.on]="i + 1 <= step()" [attr.aria-current]="i + 1 === step() ? 'step' : null">
+            <span class="dot" aria-hidden="true"></span>{{ label }}
+          </li>
         }
-      </div>
+      </ol>
     }
 
     @if (error()) {
@@ -38,7 +40,7 @@
                   <span class="card-title">{{ s.name }}</span>
                   <span class="card-sub">{{ s.duration }} min</span>
                 </span>
-                <span class="price">{{ money(s.price) }}</span>
+                <span class="card-end"><span class="price">{{ money(s.price) }}</span><span class="chevron" aria-hidden="true">›</span></span>
               </button>
             } @empty {
               <p class="info">Nenhum serviço disponível no momento.</p>

@@ -81,3 +81,38 @@
   .actions { grid-column: auto; flex-wrap: nowrap; }
   .btn { flex: none; }
 }
+
+/* Agenda com métricas legíveis e cartões que se adaptam à largura. */
+h1 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.035em; margin: 0 0 20px; }
+.toolbar { background: var(--bg-card); padding: 12px; border: 1px solid var(--border); border-radius: 14px; margin-bottom: 18px; }
+.title { font-size: 17px; text-align: center; }
+.date-input { min-width: 0; }
+.icon-btn, .chip, .date-input { background: var(--surface); }
+.stats { gap: 14px; margin: 0 0 28px; }
+.stats div { padding: 18px; gap: 8px; border-radius: 16px; border-left: 3px solid var(--gold); }
+.stats span { text-transform: none; font-size: 13px; }
+.stats strong { font-size: clamp(23px, 3vw, 32px); font-weight: 700; letter-spacing: -.035em; }
+.list-heading { margin: 0 0 12px; font-size: 18px; }
+.appt { padding: 16px; border-radius: 14px; border-left: 3px solid #82683c; }
+.appt[data-status='concluido'] { border-left-color: #8fd9a3; }
+.appt[data-status='cancelado'] { opacity: .82; border-left-color: #b16e6e; }
+.who { min-width: 0; overflow-wrap: anywhere; }
+.time strong { font-variant-numeric: tabular-nums; }
+.meta { line-height: 1.5; }
+.empty { margin: 0; min-height: 174px; padding: 28px 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; background: var(--bg-card); border: 1px dashed var(--border); border-radius: 14px; }
+.empty strong { color: var(--text); font-size: 16px; }
+.empty span { font-size: 14px; }
+@media (min-width: 720px) {
+  .stats { max-width: none; }
+}
+@media (min-width: 720px) and (max-width: 1050px) {
+  .toolbar { flex-wrap: wrap; }
+  .appt { grid-template-columns: 84px minmax(0, 1fr); }
+  .actions { grid-column: 1 / -1; flex-wrap: wrap; }
+}
+@media (max-width: 400px) {
+  .stats { gap: 8px; }
+  .stats div { padding: 12px; }
+  .stats strong { font-size: 22px; }
+  .icon-btn { width: 42px; }
+}

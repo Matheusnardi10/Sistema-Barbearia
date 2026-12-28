@@ -1,7 +1,7 @@
 <div class="admin">
   @if (!admin.loggedIn()) {
     <form class="login" (submit)="$event.preventDefault(); login()">
-      <div class="logo">✂</div>
+      <div class="logo" aria-hidden="true">✂</div>
       <h1>Painel do barbeiro</h1>
       <p class="hint">Digite a senha para ver a agenda.</p>
 
@@ -22,24 +22,28 @@
   } @else {
     <header class="bar">
       <div class="brand">
-        <span class="logo-sm">✂</span>
-        <strong>Painel do barbeiro</strong>
+        <span class="logo-sm" aria-hidden="true">✂</span>
+        <div><strong>Painel do barbeiro</strong><span class="brand-sub">Gestão de agendamentos</span></div>
       </div>
       <button class="link" (click)="logout()">Sair</button>
     </header>
 
+    <div class="workspace">
     <nav class="tabs" aria-label="Seções do painel">
-      <button [class.on]="tab() === 'agenda'" (click)="tab.set('agenda')">Agenda</button>
-      <button [class.on]="tab() === 'bloqueios'" (click)="tab.set('bloqueios')">Bloqueios</button>
-      <button [class.on]="tab() === 'servicos'" (click)="tab.set('servicos')">Serviços</button>
-      <button [class.on]="tab() === 'ajustes'" (click)="tab.set('ajustes')">Ajustes</button>
+      <button [class.on]="tab() === 'agenda'" [attr.aria-current]="tab() === 'agenda' ? 'page' : null" (click)="tab.set('agenda')">Agenda</button>
+      <button [class.on]="tab() === 'bloqueios'" [attr.aria-current]="tab() === 'bloqueios' ? 'page' : null" (click)="tab.set('bloqueios')">Bloqueios</button>
+      <button [class.on]="tab() === 'servicos'" [attr.aria-current]="tab() === 'servicos' ? 'page' : null" (click)="tab.set('servicos')">Serviços</button>
+      <button [class.on]="tab() === 'ajustes'" [attr.aria-current]="tab() === 'ajustes' ? 'page' : null" (click)="tab.set('ajustes')">Ajustes</button>
     </nav>
 
+    <main class="content">
     @switch (tab()) {
       @case ('agenda') { <app-agenda /> }
       @case ('bloqueios') { <app-blocks /> }
       @case ('servicos') { <app-services /> }
       @case ('ajustes') { <app-settings /> }
     }
+    </main>
+    </div>
   }
 </div>

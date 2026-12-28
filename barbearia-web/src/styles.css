@@ -1,17 +1,32 @@
-/* Estilos globais */
+/* Tema compartilhado: contraste, hierarquia e controles consistentes. */
 :root {
-  --gold: #c9a24b;
-  --bg-card: #1a1a1d;
-  --border: #2c2c31;
-  --muted: #9a9aa3;
+  color-scheme: dark;
+  --gold: #e7bc65;
+  --bg: #101113;
+  --bg-card: #191b1e;
+  --surface: #202226;
+  --border: #34373c;
+  --muted: #adb0b7;
+  --text: #f4f3f0;
+  --radius: 14px;
 }
 
 * { box-sizing: border-box; }
-
 html, body {
   margin: 0;
   min-height: 100%;
-  background: #0f0f10;
-  color: #f2f2f2;
+  color: var(--text);
+  background: var(--bg);
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+body { min-height: 100vh; }
+button, input, select { font: inherit; }
+button:not(:disabled), a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+button:disabled { cursor: not-allowed; }
+@media (prefers-reduced-motion: no-preference) {
+  button, a, input, select { transition: background-color .16s, border-color .16s, color .16s; }
 }

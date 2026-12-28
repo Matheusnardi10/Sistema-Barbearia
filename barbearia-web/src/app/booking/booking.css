@@ -98,3 +98,41 @@ h2 { font-size: 18px; margin: 16px 0 8px; }
 .receipt div { display: flex; justify-content: space-between; padding: 8px 0; }
 .receipt div + div { border-top: 1px solid var(--border); }
 .receipt span { color: var(--muted); }
+
+/* Interface pública: fluxo claro, preço destacado e controles confortáveis. */
+:host { --gold: #e7bc65; --bg-card: #191b1e; --border: #34373c; --muted: #adb0b7; min-height: 100vh; }
+.app { max-width: 600px; padding: 32px 20px 48px; }
+.top { background: linear-gradient(155deg, #262422, #191b1e 70%); border: 1px solid var(--border); border-radius: 20px; padding: 28px 18px; margin-bottom: 24px; }
+.logo { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 12px; border: 1px solid #65502e; background: #332a1c; border-radius: 17px; font-size: 32px; }
+h1 { font-size: clamp(25px, 5vw, 32px); letter-spacing: -.035em; margin: 0 0 8px; overflow-wrap: anywhere; }
+.top p { font-size: 15px; }
+h2 { font-size: 21px; letter-spacing: -.025em; margin: 12px 0 14px; }
+.progress { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 0 0 24px; }
+.progress li { display: flex; flex-direction: column; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.progress li.on { color: var(--gold); }
+.progress li[aria-current="step"] { font-weight: 700; }
+.progress .dot { width: 100%; height: 4px; background: var(--border); }
+.progress li.on .dot { background: var(--gold); }
+.card { min-height: 76px; padding: 16px 18px; border-radius: 14px; }
+.card:hover, .day:hover, .slot:hover { background: #25231e; }
+.card-end { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.card-main { min-width: 0; overflow-wrap: anywhere; gap: 5px; }
+.card-title { font-size: 16px; }
+.chevron { font-size: 23px; color: var(--muted); }
+.price { font-size: 17px; }
+.day { min-height: 82px; }
+.day.selected { background: #332a1c; color: var(--gold); }
+.slot { min-height: 48px; }
+.back { padding: 12px 0; min-height: 44px; font-weight: 600; }
+.btn { min-height: 50px; }
+.btn.primary:not(:disabled):hover { background: #f2ca7b; }
+.receipt { border-radius: 14px; padding: 12px 18px; }
+.receipt div { gap: 14px; align-items: baseline; }
+.receipt strong { text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.card:focus-visible, .slot:focus-visible, .day:focus-visible, .field input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 360px) {
+  .app { padding: 18px 12px 32px; }
+  .card { padding: 14px 12px; }
+  .card-end { gap: 5px; }
+  .price { font-size: 15px; }
+}
