@@ -1,0 +1,70 @@
+<section class="agenda">
+  <div class="toolbar">
+    <div class="nav">
+      <button class="icon-btn" (click)="shiftDay(-1)" aria-label="Dia anterior">‹</button>
+      <div class="title">
+        <strong>{{ prettyDate() }}</strong>
+        @if (isToday()) {
+          <span class="tag">Hoje</span>
+        }
+      </div>
+      <button class="icon-btn" (click)="shiftDay(1)" aria-label="Próximo dia">›</button>
+    </div>
+
+    <div class="jump">
+      <button class="chip" (click)="goToday()" [disabled]="isToday()">Hoje</button>
+      <input class="date-input" type="date" [value]="date()" (change)="onDate($event)"
+             aria-label="Escolher data" />
+    </div>
+  </div>
+
+  <div class="stats">
+    <div><span>Agendados</span><strong>{{ activeCount() }}</strong></div>
+    <div><span>Previsto</span><strong>{{ money(expected()) }}</strong></div>
+  </div>
+
+  @if (error()) {
+    <div class="alert" role="alert">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <p class="info">Carregando…</p>
+  } @else {
+    <ul class="list">
+      @for (a of items(); track a.id) {
+        <li class="appt" [attr.data-status]="a.status">
+          <div class="time">
+            <strong>{{ a.time }}</strong>
+            <span>até {{ a.endTime }}</span>
+          </div>
+
+          <div class="who">
+            <div class="name">
+              {{ a.clientName }}
+              <span class="badge" [attr.data-status]="a.status">{{ statusLabel(a.status) }}</span>
+            </div>
+            <div class="meta">{{ a.serviceName }} · {{ money(a.price) }}</div>
+            <div class="meta">{{ phoneLabel(a.clientPhone) }}</div>
+          </div>
+
+          <div class="actions">
+            <a class="btn" [href]="waLink(a.clientPhone)" target="_blank" rel="noopener">WhatsApp</a>
+            @switch (a.status) {
+              @case ('confirmado') {
+                <button class="btn ok" [disabled]="busyId() === a.id" (click)="setStatus(a, 'concluido')">Concluir</button>
+                <button class="btn danger" [disabled]="busyId() === a.id" (click)="cancel(a)">Cancelar</button>
+              }
+              @default {
+                <button class="btn" [disabled]="busyId() === a.id" (click)="setStatus(a, 'confirmado')">
+                  {{ a.status === 'cancelado' ? 'Reativar' : 'Desfazer' }}
+                </button>
+              }
+            }
+          </div>
+        </li>
+      } @empty {
+        <li class="info">Nenhum agendamento neste dia.</li>
+      }
+    </ul>
+  }
+</section>

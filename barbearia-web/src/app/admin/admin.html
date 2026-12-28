@@ -1,0 +1,45 @@
+<div class="admin">
+  @if (!admin.loggedIn()) {
+    <form class="login" (submit)="$event.preventDefault(); login()">
+      <div class="logo">✂</div>
+      <h1>Painel do barbeiro</h1>
+      <p class="hint">Digite a senha para ver a agenda.</p>
+
+      <label class="field">
+        <span>Senha</span>
+        <input type="password" autocomplete="current-password"
+               [value]="password()" (input)="onPassword($event)" />
+      </label>
+
+      @if (error()) {
+        <div class="alert" role="alert">{{ error() }}</div>
+      }
+
+      <button class="btn primary" type="submit" [disabled]="busy() || !password()">
+        {{ busy() ? 'Entrando…' : 'Entrar' }}
+      </button>
+    </form>
+  } @else {
+    <header class="bar">
+      <div class="brand">
+        <span class="logo-sm">✂</span>
+        <strong>Painel do barbeiro</strong>
+      </div>
+      <button class="link" (click)="logout()">Sair</button>
+    </header>
+
+    <nav class="tabs" aria-label="Seções do painel">
+      <button [class.on]="tab() === 'agenda'" (click)="tab.set('agenda')">Agenda</button>
+      <button [class.on]="tab() === 'bloqueios'" (click)="tab.set('bloqueios')">Bloqueios</button>
+      <button [class.on]="tab() === 'servicos'" (click)="tab.set('servicos')">Serviços</button>
+      <button [class.on]="tab() === 'ajustes'" (click)="tab.set('ajustes')">Ajustes</button>
+    </nav>
+
+    @switch (tab()) {
+      @case ('agenda') { <app-agenda /> }
+      @case ('bloqueios') { <app-blocks /> }
+      @case ('servicos') { <app-services /> }
+      @case ('ajustes') { <app-settings /> }
+    }
+  }
+</div>

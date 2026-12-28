@@ -1,0 +1,57 @@
+:host { display: block; }
+
+.panel {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; margin-bottom: 18px;
+}
+.panel h2 { margin: 0 0 4px; font-size: 18px; }
+.hint { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+
+.grid { display: grid; grid-template-columns: 1fr; gap: 0 12px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field span { font-size: 13px; color: var(--muted); }
+.field input {
+  background: #121214; border: 1px solid var(--border); border-radius: 10px; min-height: 46px;
+  padding: 0 12px; color: inherit; font: inherit; font-size: 16px; color-scheme: dark;
+}
+.field input:focus { outline: none; border-color: var(--gold); }
+
+.check { display: flex; align-items: center; gap: 10px; min-height: 46px; margin-bottom: 8px; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--gold); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 100%;
+  min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--border);
+  background: #222226; color: inherit; font: inherit; font-weight: 600; cursor: pointer;
+}
+.btn.primary { background: var(--gold); border-color: var(--gold); color: #1a1405; }
+.btn.danger { background: #3a1d1d; border-color: #7a2e2e; color: #ffb4b4; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.alert {
+  background: #3a1d1d; border: 1px solid #7a2e2e; color: #ffb4b4;
+  padding: 10px 12px; border-radius: 10px; margin-bottom: 14px; font-size: 14px;
+}
+
+.list-title { font-size: 18px; margin: 0 0 10px; }
+.info { color: var(--muted); text-align: center; margin: 24px 0; list-style: none; }
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+
+.item {
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+}
+.item-main { display: flex; flex-direction: column; gap: 2px; }
+.period { color: var(--gold); font-weight: 600; }
+.reason { color: var(--muted); font-size: 14px; }
+
+@media (min-width: 720px) {
+  .panel { max-width: 560px; }
+  .grid { grid-template-columns: 1fr 1fr; align-items: end; }
+  .times { grid-template-columns: 1fr 1fr; }
+  .btn { width: auto; }
+  .btn.primary { min-width: 200px; }
+  .item { flex-direction: row; align-items: center; justify-content: space-between; }
+  .item .btn { width: auto; min-height: 44px; }
+}

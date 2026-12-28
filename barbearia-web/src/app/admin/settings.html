@@ -1,0 +1,95 @@
+<section class="settings">
+  @if (loading()) {
+    <p class="info">Carregando…</p>
+  } @else {
+    <form (submit)="$event.preventDefault(); save()">
+      <div class="panel">
+        <h2>Barbearia</h2>
+
+        <label class="field">
+          <span>Nome</span>
+          <input type="text" maxlength="60" [value]="shopName()" (input)="shopName.set(val($event)); touch()" />
+        </label>
+
+        <label class="field">
+          <span>WhatsApp da barbearia</span>
+          <input type="tel" inputmode="numeric" placeholder="5515999999999" [value]="whatsapp()" (input)="onWhatsapp($event)" />
+          <small>55 + DDD + número, só números. É para onde o cliente manda a confirmação.</small>
+        </label>
+
+        <div class="grid3">
+          <label class="field">
+            <span>Intervalo entre horários</span>
+            <select (change)="slotStep.set(val($event)); touch()">
+              @for (opt of ['15', '20', '30', '45', '60']; track opt) {
+                <option [value]="opt" [selected]="slotStep() === opt">{{ opt }} min</option>
+              }
+            </select>
+          </label>
+          <label class="field">
+            <span>Antecedência mínima (min)</span>
+            <input type="number" min="0" max="1440" step="15" inputmode="numeric"
+                   [value]="minAdvance()" (input)="minAdvance.set(val($event)); touch()" />
+          </label>
+          <label class="field">
+            <span>Agendar até (dias à frente)</span>
+            <input type="number" min="1" max="90" inputmode="numeric"
+                   [value]="maxDays()" (input)="maxDays.set(val($event)); touch()" />
+          </label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Expediente</h2>
+        <p class="hint">Marque os dias em que você atende. A pausa (almoço) é opcional.</p>
+
+        @for (d of week(); track d.weekday) {
+          <div class="day" [class.closed]="!d.open">
+            <div class="day-head">
+              <strong>{{ d.label }}</strong>
+              <label class="check">
+                <input type="checkbox" [checked]="d.open" (change)="setDay(d.weekday, { open: checked($event) })" />
+                <span>{{ d.open ? 'Aberto' : 'Fechado' }}</span>
+              </label>
+            </div>
+
+            @if (d.open) {
+              <div class="day-grid">
+                <label class="field">
+                  <span>Abre</span>
+                  <input type="time" [value]="d.start" (input)="setDay(d.weekday, { start: val($event) })" />
+                </label>
+                <label class="field">
+                  <span>Fecha</span>
+                  <input type="time" [value]="d.end" (input)="setDay(d.weekday, { end: val($event) })" />
+                </label>
+                <label class="field">
+                  <span>Pausa das</span>
+                  <input type="time" [value]="d.breakStart" (input)="setDay(d.weekday, { breakStart: val($event) })" />
+                </label>
+                <label class="field">
+                  <span>Pausa até</span>
+                  <input type="time" [value]="d.breakEnd" (input)="setDay(d.weekday, { breakEnd: val($event) })" />
+                </label>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      @if (error()) {
+        <div class="alert" role="alert">{{ error() }}</div>
+      }
+      @if (problem()) {
+        <p class="problem">{{ problem() }}</p>
+      }
+      @if (saved()) {
+        <p class="ok" role="status">Alterações salvas!</p>
+      }
+
+      <button class="btn primary" type="submit" [disabled]="!canSave()">
+        {{ saving() ? 'Salvando…' : 'Salvar ajustes' }}
+      </button>
+    </form>
+  }
+</section>

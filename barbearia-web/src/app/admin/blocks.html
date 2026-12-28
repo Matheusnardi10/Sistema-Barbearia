@@ -1,0 +1,69 @@
+<section class="blocks">
+  <form class="panel" (submit)="$event.preventDefault(); save()">
+    <h2>Novo bloqueio</h2>
+    <p class="hint">
+      Use para folgas, compromissos ou pausas. Nesse período, os clientes não conseguem marcar horário.
+    </p>
+
+    <div class="grid">
+      <label class="field">
+        <span>Dia</span>
+        <input type="date" [min]="minDate" [value]="blockDate()" (input)="onDate($event)" />
+      </label>
+
+      <label class="check">
+        <input type="checkbox" [checked]="allDay()" (change)="onAllDay($event)" />
+        <span>Dia inteiro</span>
+      </label>
+    </div>
+
+    @if (!allDay()) {
+      <div class="grid times">
+        <label class="field">
+          <span>Das</span>
+          <input type="time" [value]="startTime()" (input)="onStart($event)" />
+        </label>
+        <label class="field">
+          <span>Até</span>
+          <input type="time" [value]="endTime()" (input)="onEnd($event)" />
+        </label>
+      </div>
+    }
+
+    <label class="field">
+      <span>Motivo (opcional)</span>
+      <input type="text" maxlength="80" placeholder="Ex.: folga, médico, almoço" [value]="reason()" (input)="onReason($event)" />
+    </label>
+
+    <button class="btn primary" type="submit" [disabled]="!canSave()">
+      {{ saving() ? 'Salvando…' : 'Bloquear horário' }}
+    </button>
+  </form>
+
+  @if (error()) {
+    <div class="alert" role="alert">{{ error() }}</div>
+  }
+
+  <h2 class="list-title">Próximos bloqueios</h2>
+
+  @if (loading()) {
+    <p class="info">Carregando…</p>
+  } @else {
+    <ul class="list">
+      @for (b of items(); track b.id) {
+        <li class="item">
+          <div class="item-main">
+            <strong>{{ prettyDate(b.date) }}</strong>
+            <span class="period">{{ period(b) }}</span>
+            @if (b.reason) {
+              <span class="reason">{{ b.reason }}</span>
+            }
+          </div>
+          <button class="btn danger" [disabled]="removingId() === b.id" (click)="remove(b)">Remover</button>
+        </li>
+      } @empty {
+        <li class="info">Nenhum bloqueio por enquanto.</li>
+      }
+    </ul>
+  }
+</section>

@@ -1,0 +1,134 @@
+<main class="app">
+  <header class="top">
+    <div class="logo">✂</div>
+    <h1>{{ shop()?.shopName ?? 'Barbearia' }}</h1>
+    <p>Agende seu horário em poucos toques</p>
+  </header>
+
+  @if (loading()) {
+    <p class="info">Carregando…</p>
+  } @else if (!shop()) {
+    <div class="alert" role="alert">{{ error() }}</div>
+    <button class="btn" (click)="load()">Tentar novamente</button>
+  } @else {
+    @if (step() < 5) {
+      <div class="progress" aria-hidden="true">
+        @for (s of steps; track s) {
+          <span class="dot" [class.on]="s <= step()"></span>
+        }
+      </div>
+    }
+
+    @if (error()) {
+      <div class="alert" role="alert">{{ error() }}</div>
+    }
+
+    @if (step() > 1 && step() < 5) {
+      <button class="back" (click)="back()">← Voltar</button>
+    }
+
+    @switch (step()) {
+      @case (1) {
+        <section>
+          <h2>Escolha o serviço</h2>
+          <div class="list">
+            @for (s of services(); track s.id) {
+              <button class="card" (click)="chooseService(s)">
+                <span class="card-main">
+                  <span class="card-title">{{ s.name }}</span>
+                  <span class="card-sub">{{ s.duration }} min</span>
+                </span>
+                <span class="price">{{ money(s.price) }}</span>
+              </button>
+            } @empty {
+              <p class="info">Nenhum serviço disponível no momento.</p>
+            }
+          </div>
+        </section>
+      }
+
+      @case (2) {
+        <section>
+          <h2>Escolha o dia</h2>
+          <p class="summary">{{ selectedService()?.name }} · {{ selectedService()?.duration }} min</p>
+          <div class="days">
+            @for (d of days(); track d.date) {
+              <button class="day" [class.selected]="d.date === selectedDate()" (click)="chooseDate(d.date)">
+                <small>{{ d.weekday }}</small>
+                <strong>{{ d.day }}</strong>
+                <small>{{ d.month }}</small>
+              </button>
+            } @empty {
+              <p class="info">Sem dias disponíveis no momento.</p>
+            }
+          </div>
+        </section>
+      }
+
+      @case (3) {
+        <section>
+          <h2>Escolha o horário</h2>
+          <p class="summary">
+            {{ selectedService()?.name }} · {{ prettyDate(selectedDate()) }}
+          </p>
+          @if (loadingSlots()) {
+            <p class="info">Buscando horários…</p>
+          } @else {
+            <div class="slots">
+              @for (t of slots(); track t) {
+                <button class="slot" (click)="chooseTime(t)">{{ t }}</button>
+              } @empty {
+                <p class="info">Sem horários livres nesse dia. Volte e escolha outra data.</p>
+              }
+            </div>
+          }
+        </section>
+      }
+
+      @case (4) {
+        <section>
+          <h2>Seus dados</h2>
+          <p class="summary">
+            {{ selectedService()?.name }} · {{ prettyDate(selectedDate()) }} às {{ selectedTime() }}
+            · {{ money(selectedService()?.price ?? 0) }}
+          </p>
+
+          <label class="field">
+            <span>Nome</span>
+            <input type="text" autocomplete="name" placeholder="Seu nome"
+                   [value]="clientName()" (input)="onName($event)" />
+          </label>
+
+          <label class="field">
+            <span>Telefone (WhatsApp)</span>
+            <input type="tel" inputmode="tel" autocomplete="tel" placeholder="(15) 99999-9999"
+                   [value]="clientPhone()" (input)="onPhone($event)" />
+          </label>
+
+          <button class="btn primary" [disabled]="!canSubmit()" (click)="submit()">
+            {{ submitting() ? 'Agendando…' : 'Confirmar agendamento' }}
+          </button>
+        </section>
+      }
+
+      @case (5) {
+        @if (booking(); as b) {
+          <section class="done">
+            <div class="check">✓</div>
+            <h2>Agendamento confirmado!</h2>
+            <div class="receipt">
+              <div><span>Serviço</span><strong>{{ b.serviceName }}</strong></div>
+              <div><span>Dia</span><strong>{{ prettyDate(b.date) }}</strong></div>
+              <div><span>Horário</span><strong>{{ b.time }} às {{ b.endTime }}</strong></div>
+            </div>
+            @if (b.whatsappUrl; as url) {
+              <p class="info">Toque abaixo para avisar a barbearia pelo WhatsApp.</p>
+              <a class="btn primary" [href]="url" target="_blank" rel="noopener">Abrir WhatsApp</a>
+            }
+            <button class="btn" (click)="restart()">Fazer outro agendamento</button>
+          </section>
+        }
+      }
+    }
+  }
+</main>

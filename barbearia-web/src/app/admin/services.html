@@ -1,0 +1,64 @@
+<section class="services">
+  <form class="panel" (submit)="$event.preventDefault(); save()">
+    <h2>{{ editingId() === null ? 'Novo serviço' : 'Editar serviço' }}</h2>
+
+    <label class="field">
+      <span>Nome</span>
+      <input type="text" maxlength="60" placeholder="Ex.: Corte degradê" [value]="fName()" (input)="fName.set(val($event))" />
+    </label>
+
+    <div class="grid">
+      <label class="field">
+        <span>Duração (minutos)</span>
+        <input type="number" min="5" step="5" inputmode="numeric" [value]="fDuration()" (input)="fDuration.set(val($event))" />
+      </label>
+      <label class="field">
+        <span>Preço (R$)</span>
+        <input type="text" inputmode="decimal" placeholder="40,00" [value]="fPrice()" (input)="fPrice.set(val($event))" />
+      </label>
+    </div>
+
+    <div class="row">
+      <button class="btn primary" type="submit" [disabled]="!canSave()">
+        {{ saving() ? 'Salvando…' : editingId() === null ? 'Adicionar serviço' : 'Salvar alterações' }}
+      </button>
+      @if (editingId() !== null) {
+        <button class="btn" type="button" (click)="resetForm()">Cancelar edição</button>
+      }
+    </div>
+  </form>
+
+  @if (error()) {
+    <div class="alert" role="alert">{{ error() }}</div>
+  }
+
+  <h2 class="list-title">Serviços</h2>
+
+  @if (loading()) {
+    <p class="info">Carregando…</p>
+  } @else {
+    <ul class="list">
+      @for (s of items(); track s.id) {
+        <li class="item" [class.off]="!s.active">
+          <div class="item-main">
+            <strong>
+              {{ s.name }}
+              @if (!s.active) {
+                <span class="badge">Inativo</span>
+              }
+            </strong>
+            <span class="meta">{{ s.duration }} min · {{ money(s.price) }}</span>
+          </div>
+          <div class="item-actions">
+            <button class="btn" (click)="edit(s)">Editar</button>
+            <button class="btn" [class.danger]="s.active" [disabled]="busyId() === s.id" (click)="toggleActive(s)">
+              {{ s.active ? 'Desativar' : 'Ativar' }}
+            </button>
+          </div>
+        </li>
+      } @empty {
+        <li class="info">Nenhum serviço cadastrado.</li>
+      }
+    </ul>
+  }
+</section>
