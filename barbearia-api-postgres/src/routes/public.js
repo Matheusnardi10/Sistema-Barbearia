@@ -2,7 +2,7 @@ const router = require('express').Router();
 const db = require('../db');
 const { getSettings, getAvailableSlots } = require('../services/availability');
 const { toMin, toHHMM, isValidDate } = require('../utils/time');
-const { isId } = require('../utils/validate');
+const { isId, validateBooking } = require('../utils/validate');
 
 async function findActiveService(id) {
   const { rows } = await db.query('SELECT * FROM services WHERE id = $1 AND active = TRUE', [id]);
@@ -49,14 +49,14 @@ router.get('/availability', async (req, res, next) => {
 // Criar agendamento
 router.post('/appointments', async (req, res, next) => {
   try {
-    const { serviceId, date, time, clientName } = req.body;
-    const clientPhone = String(req.body.clientPhone || '').replace(/\D/g, '');
+    const { serviceId, date, time, clientName } = req.body || {};
 
     if (!isId(serviceId)) return res.status(400).json({ error: 'Serviço inválido' });
     if (!isValidDate(date)) return res.status(400).json({ error: 'Data inválida' });
     if (toMin(time) === null) return res.status(400).json({ error: 'Horário inválido (use HH:MM)' });
-    if (!clientName || clientName.trim().length < 2) return res.status(400).json({ error: 'Informe seu nome' });
-    if (clientPhone.length < 10 || clientPhone.length > 13) return res.status(400).json({ error: 'Telefone inválido' });
+    const validationError = validateBooking(req.body || {});
+    if (validationError) return res.status(400).json({ error: validationError });
+    const clientPhone = req.body.clientPhone.replace(/\D/g, '');
 
     const service = await findActiveService(serviceId);
     if (!service) return res.status(404).json({ error: 'Serviço não encontrado' });

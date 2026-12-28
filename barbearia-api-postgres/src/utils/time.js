@@ -3,6 +3,7 @@
 const TZ = 'America/Sao_Paulo';
 
 function toMin(hhmm) {
+  if (typeof hhmm !== 'string') return null;
   const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(hhmm || '');
   if (!m) return null;
   return Number(m[1]) * 60 + Number(m[2]);
@@ -15,7 +16,7 @@ function toHHMM(min) {
 }
 
 function isValidDate(str) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(str || '')) return false;
+  if (typeof str !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(str || '')) return false;
   const d = new Date(`${str}T00:00:00Z`);
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === str;
 }

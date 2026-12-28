@@ -15,6 +15,10 @@ const overlaps = (aStart, aEnd, bStart, bEnd) => aStart < bEnd && bStart < aEnd;
  */
 function computeAvailableSlots({ daySchedule, duration, busy = [], step = 30, earliest = 0 }) {
   if (!daySchedule || !daySchedule.open) return [];
+  // Protege contra valores inválidos nas configurações (inclusive passo zero).
+  if (!Number.isInteger(step) || step <= 0 || !Number.isInteger(duration) || duration <= 0) return [];
+  if (!Number.isInteger(daySchedule.start) || !Number.isInteger(daySchedule.end) ||
+      daySchedule.start < 0 || daySchedule.end > 1440 || daySchedule.start >= daySchedule.end) return [];
 
   const blocked = [...busy];
   if (daySchedule.breakStart != null && daySchedule.breakEnd != null) {

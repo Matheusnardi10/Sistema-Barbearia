@@ -2,7 +2,7 @@ const router = require('express').Router();
 const db = require('../db');
 const adminAuth = require('../middleware/adminAuth');
 const { toMin, toHHMM, isValidDate } = require('../utils/time');
-const { isId } = require('../utils/validate');
+const { isId, validateSettings } = require('../utils/validate');
 const { getSettings } = require('../services/availability');
 
 router.use(adminAuth);
@@ -152,14 +152,16 @@ router.get('/settings', async (req, res, next) => {
 });
 
 router.put('/settings', async (req, res, next) => {
-  const client = await db.pool.connect();
+  let client;
   try {
-    const { shopName, whatsappNumber, slotStep, minAdvanceMinutes, maxDaysAhead, week } = req.body;
+    const validationError = validateSettings(req.body || {});
+    if (validationError) return res.status(400).json({ error: validationError });
+    const { shopName, whatsappNumber, slotStep, minAdvanceMinutes, maxDaysAhead, week } = req.body || {};
 
     if (week !== undefined) {
       if (!Array.isArray(week)) return res.status(400).json({ error: 'Expediente inválido' });
       for (const d of week) {
-        if (!Number.isInteger(d.weekday) || d.weekday < 0 || d.weekday > 6) {
+        if (!d || typeof d.open !== 'boolean' || !Number.isInteger(d.weekday) || d.weekday < 0 || d.weekday > 6) {
           return res.status(400).json({ error: 'Dia da semana inválido' });
         }
         if (d.open && (toMin(d.start) === null || toMin(d.end) === null || toMin(d.start) >= toMin(d.end))) {
@@ -171,6 +173,7 @@ router.put('/settings', async (req, res, next) => {
       }
     }
 
+    client = await db.pool.connect();
     await client.query('BEGIN');
     await client.query(
       `UPDATE settings SET
@@ -198,10 +201,10 @@ router.put('/settings', async (req, res, next) => {
     await client.query('COMMIT');
     res.json(await getSettings());
   } catch (e) {
-    await client.query('ROLLBACK').catch(() => {});
+    if (client) await client.query('ROLLBACK').catch(() => {});
     next(e);
   } finally {
-    client.release();
+    if (client) client.release();
   }
 });
 
