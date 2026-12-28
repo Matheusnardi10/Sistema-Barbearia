@@ -6,15 +6,15 @@ Aplicação web full stack desenvolvida como projeto pessoal de portfólio. Simu
 
 ### Painel administrativo
 
-![Painel administrativo](docs/painel-admin.webp)
+![Painel administrativo](docs/painel-admin.png)
 
 ### Página de agendamento
 
-![Página de agendamento](docs/agendamento-desktop.webp)
+![Página de agendamento](docs/agendamento-desktop.png)
 
 ### Versão responsiva
 
-<img src="docs/agendamento-mobile.webp" alt="Agendamento pelo celular" width="320">
+<img src="docs/agendamento-mobile.png" alt="Agendamento pelo celular" width="320">
 
 ## Funcionalidades
 
